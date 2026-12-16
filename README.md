@@ -19,9 +19,7 @@ harbor.yml · common/config · docker-compose · TLS · Auth (DB/LDAP/OIDC) · T
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY.** Audit Harbor configurations only on registries you
-> own or are permitted to assess. OHarborX is read-only and never connects to a
-> running Harbor instance.
+> ⚠️ **AUTHORISED USE ONLY** — Audit Harbor configurations only on registries you own or are permitted to assess. OHarborX is read-only and never connects to a running Harbor instance. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -64,6 +62,12 @@ without ever touching a live registry.
 - `--root` offline discovery, **CWE + MITRE ATT&CK** mapping, score, A–F grade, hardened templates
 - Export: **TXT · Markdown · JSON · CSV · SARIF**
 - Interactive menu TUI and a full non-interactive CLI, `--demo` self-test
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
