@@ -1,91 +1,107 @@
-# 🦉 OHarborX
+<h1 align="center">🦉 OHarborX</h1>
+
+<p align="center"><b>Harbor Container Registry Server Configuration Auditor</b><br/>
+harbor.yml · common/config · docker-compose · TLS · Auth (DB/LDAP/OIDC) · Trivy · robots · projects · proxy-cache · /data/secret</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OScan-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OScan-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OHarborX** — Harbor Container Registry Server Config Auditor
+<p align="center">
+  <a href="https://github.com/owlsecx/OHarborX/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED USE ONLY.** Audit Harbor configurations only on registries you
+> own or are permitted to assess. OHarborX is read-only and never connects to a
+> running Harbor instance.
 
 ## 📌 Overview
 
-OHarborX — Harbor Container Registry Server Config Auditor. It provides stdlib YAML-lite / env / nginx.conf / JSON parsers. Built-in demo/self-test paths and severity gates help validate detections without touching production when those flags are used.
+> 🔓 Fully open source (GNU GPL-3.0) · pure Python standard library · no runtime dependencies.
 
----
+OHarborX audits **Harbor** container-registry server configuration **off disk**.
+Stdlib **YAML-lite / env / nginx.conf / JSON** parsers build a document model
+from **harbor.yml** (and `.tmpl`), **common/config** per-service files, the
+**docker-compose** stack and API **JSON exports**, then a catalogue of checks
+covers admin & database **secrets**, **external_url** / **HTTPS** / **internal
+TLS**, authentication (**DB / LDAP / OIDC / UAA**, `verify_cert`,
+self-registration), **Trivy** policy, **robot accounts**, **projects &
+members**, registry **proxy-cache** upstreams, and an offline **/data** &
+**/data/secret** permission walk. Findings map to **CWE** and **MITRE ATT&CK**,
+carry a score and an A–F grade, and come with hardened templates. Reports export
+to TXT, Markdown, JSON, CSV and SARIF.
+
+## 💭 Why I built this
+
+Harbor fronts the images your whole platform runs, and a shipped
+`Harbor12345` admin password, an `http://` external URL, `internal_tls`
+disabled, or an LDAP/OIDC config with `verify_cert: false` quietly turns the
+registry into an open door. The configuration is spread across harbor.yml, the
+compose stack, per-service `config.yml`/`env` files, nginx and the API exports —
+each with its own footguns. I wanted one offline tool that parses them the way
+Harbor does, knows the full checklist, masks secrets, maps each gap to
+CWE/ATT&CK, grades it, hands back a hardened template, and emits SARIF for CI —
+without ever touching a live registry.
 
 ## ✨ Features
 
-- Stdlib YAML-lite / env / nginx.conf / JSON parsers
-- harbor.yml & harbor.yml.tmpl — admin / DB / Redis secrets, external_url, HTTPS, internal TLS, logging, Trivy policy, jobservice, notification, metrics, proxy, storage_service, version end-of-life
-- common/config — core / jobservice / registry / registryctl / nginx / portal / trivy-adapter
-- docker-compose.yml for the Harbor stack — exposed internal ports, privileged, docker.sock, secrets
-- Auth — db_auth, LDAP / OIDC / UAA verify_cert, self-registration, project creation restriction
-- JSON exports — projects, members, robot accounts, registry endpoints / proxy-cache upstreams
+- **Parsers** — stdlib YAML-lite · env · nginx.conf · JSON → document model
+- **Secrets** — admin / DB / Redis / CSRF / internal-service secrets, masked
+- **Transport** — `external_url` HTTPS, HTTP ports, `internal_tls`, weak ciphers / legacy protocols
+- **Auth** — DB auth, LDAP / OIDC / UAA `verify_cert`, self-registration, project-creation restriction
+- **Trivy** — `ignore_unfixed`, `skip_update`, `insecure` policy review
+- **Compose** — exposed internal ports, `privileged`, `docker.sock`, secrets
+- **JSON exports** — projects, members, **robot accounts**, registries & proxy-cache upstreams
+- **Permissions** — offline `/data` and `/data/secret` world/group access walk
+- `--root` offline discovery, **CWE + MITRE ATT&CK** mapping, score, A–F grade, hardened templates
+- Export: **TXT · Markdown · JSON · CSV · SARIF**
+- Interactive menu TUI and a full non-interactive CLI, `--demo` self-test
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OHarborX.git
+cd OHarborX
+pip install .          # installs the `OHarborX` command
+# or: python3 -m oharborx
+```
 
 ## 🚀 Usage
 
 ```bash
-./OHarborX                                     # interactive menu
-./OHarborX --scan -r /path/to/root
-./OHarborX --demo
-./OHarborX --help
+OHarborX                                              # interactive menu
+OHarborX /opt/harbor                                  # audit an installation dir
+OHarborX --harbor /opt/harbor/harbor.yml              # audit one harbor.yml
+OHarborX /opt/harbor --data /data                     # add the /data permission walk
+OHarborX --export robots.json --export projects.json  # audit API exports (JSON)
+OHarborX --root /mnt/image                            # discover & audit an offline tree
+OHarborX --scan                                       # discover Harbor installs on this host
+OHarborX /opt/harbor --sarif -o oharborx.sarif --min-severity medium --fail-on high
+OHarborX --demo --format json                         # self-test on built-in samples
+OHarborX --list-rules                                 # show the rule catalogue
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`oharborx/`): `colour_design_system`, `ui_primitives`,
+`identity_constants`, `config`, `finding_model`, `rule_catalogue`,
+`knowledge_base`, `path_helpers`, `parsers`, `value_helpers`, `document_model`,
+`auth_checks`, `json_exports`, `target_audit`, `discovery`, `rendering`,
+`exports`, `save_clipboard`, `demo`, `hardened_templates`, `interactive_modules`,
+`menu`, `cli_mode` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OHarborX --help   # watch every network call
-firejail --net=none ./OHarborX --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

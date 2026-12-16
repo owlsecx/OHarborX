@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OHarborX
+Comment=Harbor Container Registry server configuration auditor
+Exec=OHarborX
+Icon=utilities-terminal
+Terminal=true
+Categories=Security;System;Utility;
+Keywords=harbor;registry;container;trivy;audit;owlsec;
