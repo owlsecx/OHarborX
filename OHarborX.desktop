@@ -1,5 +1,6 @@
 [Desktop Entry]
 Type=Application
+Version=1.0
 Name=OHarborX
 Comment=Harbor Container Registry server configuration auditor
 Exec=OHarborX
