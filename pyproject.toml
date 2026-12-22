@@ -8,7 +8,7 @@ version = "1.0"
 description = "Harbor Container Registry server configuration auditor — stdlib YAML-lite / env / nginx / JSON parsers build a document model from harbor.yml, common/config, docker-compose and JSON exports, then check admin and DB secrets, TLS, auth (DB/LDAP/OIDC/UAA), Trivy policy, robot accounts, projects, proxy-cache and /data/secret permissions, mapped to CWE/MITRE ATT&CK with an A–F grade, hardened templates and SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["harbor", "registry", "container", "trivy", "ldap", "oidc", "tls", "audit", "sarif", "owlsec"]
 classifiers = [
